@@ -1,298 +1,335 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const Aplicacion());
+  runApp(const MyApp());
 }
 
-// ================= APP =================
-class Aplicacion extends StatelessWidget {
-  const Aplicacion({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Inicio(),
+
+      home: const CatalogoPeliculasScreen(),
     );
   }
 }
 
-// ================= MENÚ =================
-class Inicio extends StatelessWidget {
-  const Inicio({super.key});
+//Ejercicio 1
+
+class AsistenciaScreen extends StatefulWidget {
+  const AsistenciaScreen({super.key});
+
+  @override
+  State<AsistenciaScreen> createState() => _AsistenciaScreenState();
+}
+
+class _AsistenciaScreenState extends State<AsistenciaScreen> {
+  final String tituloEvento = "Evento de Ejemplo";
+  int asistentesActuales = 0;
+
+  void ingresarPersona() {
+    setState(() {
+      asistentesActuales += 1;
+    });
+  }
+
+  void salirPersona() {
+    setState(() {
+      if (asistentesActuales > 0) {
+        asistentesActuales -= 1;
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Actividades Flutter")),
-      body: ListView(
-        children: [
-          botonMenu(context, "Actividad 1", const Actividad1()),
-          botonMenu(context, "Actividad 2", const Actividad2()),
-          botonMenu(context, "Actividad 3", const Actividad3()),
-          botonMenu(context, "Actividad 4", const Actividad4()),
-          botonMenu(context, "Actividad 5", const Actividad5()),
-        ],
+      appBar: AppBar(
+        title: const Text("Contador de Asistencia"),
+        backgroundColor: Colors.green,
+        foregroundColor: Colors.white,
       ),
-    );
-  }
-
-  Widget botonMenu(BuildContext context, String texto, Widget pantalla) {
-    return Card(
-      child: ListTile(
-        title: Text(texto),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => pantalla),
-          );
-        },
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              tituloEvento,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 24),
+            const Text(
+              "Asistentes actuales:",
+              style: TextStyle(fontSize: 18, color: Colors.black54),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              "$asistentesActuales",
+              style: const TextStyle(fontSize: 60, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 24),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton.icon(
+                  onPressed: ingresarPersona,
+                  icon: const Icon(Icons.login),
+                  label: const Text("Ingreso persona"),
+                ),
+                const SizedBox(width: 12),
+                ElevatedButton.icon(
+                  onPressed: salirPersona,
+                  icon: const Icon(Icons.logout),
+                  label: const Text("Salió persona"),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-//////////////////////////////////////////////////////////
-// ✅ ACTIVIDAD 1
-//////////////////////////////////////////////////////////
+//Ejercicio 2
 
-class Actividad1 extends StatelessWidget {
-  const Actividad1({super.key});
+class SelectorColorFondoScreen extends StatefulWidget {
+  const SelectorColorFondoScreen({super.key});
+
+  @override
+  State<SelectorColorFondoScreen> createState() =>
+      _SelectorColorFondoScreenState();
+}
+
+class _SelectorColorFondoScreenState extends State<SelectorColorFondoScreen> {
+  Color colorFondo = Colors.blue;
+
+  void setColor(Color c) {
+    setState(() {
+      colorFondo = c;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Mundo Deportivo")),
-      body: Column(
-        children: [
-          const SizedBox(height: 20),
-          const Icon(Icons.sports_soccer, size: 100, color: Colors.orange),
-          const Text(
-            "Bienvenido al deporte",
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-          ),
-          const Padding(
-            padding: EdgeInsets.all(12),
-            child: Text(
-              "Descubre diferentes disciplinas deportivas y mejora tu salud.",
+      backgroundColor: colorFondo,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: Center(
+                child: Text(
+                  'Mensaje en el centro',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 24.0,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  ElevatedButton(
+                    onPressed: () => setColor(Colors.blue),
+                    child: const Text('Azul'),
+                  ),
+                  ElevatedButton(
+                    onPressed: () => setColor(Colors.green),
+                    child: const Text('Verde'),
+                  ),
+                  ElevatedButton(
+                    onPressed: () => setColor(Colors.orange),
+                    child: const Text('Naranja'),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+//Ejercicio 3
+class RegistroTareasScreen extends StatefulWidget {
+  const RegistroTareasScreen({super.key});
+
+  @override
+  State<RegistroTareasScreen> createState() => _RegistroTareasScreenState();
+}
+
+class _RegistroTareasScreenState extends State<RegistroTareasScreen> {
+  final TextEditingController tareaController = TextEditingController();
+  final List<String> tareas = [];
+
+  @override
+  void dispose() {
+    tareaController.dispose();
+    super.dispose();
+  }
+
+  void agregarTarea() {
+    final String nueva = tareaController.text.trim();
+    if (nueva.isEmpty) return; // No permitir tareas vacías
+
+    setState(() {
+      tareas.add(nueva);
+    });
+
+    tareaController.clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Registro rápido de tareas'),
+        backgroundColor: Colors.deepPurple,
+        foregroundColor: Colors.white,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            TextField(
+              controller: tareaController,
+              decoration: const InputDecoration(
+                labelText: 'Escribe una tarea',
+                border: OutlineInputBorder(),
+              ),
+              onSubmitted: (_) => agregarTarea(),
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: agregarTarea,
+                child: const Text('Agregar'),
+              ),
+            ),
+            const SizedBox(height: 16),
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'Tareas registradas:',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Expanded(
+              child: tareas.isEmpty
+                  ? const Center(child: Text('No hay tareas todavía'))
+                  : ListView.builder(
+                      itemCount: tareas.length,
+                      itemBuilder: (context, index) {
+                        return Card(
+                          margin: const EdgeInsets.symmetric(vertical: 6),
+                          child: ListTile(
+                            leading: Text('${index + 1}'),
+                            title: Text(tareas[index]),
+                          ),
+                        );
+                      },
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+//Ejercicio 4
+class TemperaturaScreen extends StatefulWidget {
+  const TemperaturaScreen({super.key});
+
+  @override
+  State<TemperaturaScreen> createState() => _TemperaturaScreenState();
+}
+
+class _TemperaturaScreenState extends State<TemperaturaScreen> {
+  int temperatura = 20;
+
+  void subir() {
+    setState(() {
+      temperatura += 1;
+    });
+  }
+
+  void bajar() {
+    setState(() {
+      temperatura -= 1;
+    });
+  }
+
+  String mensajeTemperatura() {
+    if (temperatura < 18) return 'Frío';
+    if (temperatura <= 25) return 'Agradable';
+    return 'Caluroso';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mensaje = mensajeTemperatura();
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Simulador de temperatura'),
+        backgroundColor: Colors.redAccent,
+        foregroundColor: Colors.white,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text(
+              'Temperatura de la habitación',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: const [
-              Card(
-                color: Colors.red,
-                child: Padding(
-                  padding: EdgeInsets.all(12),
-                  child: Column(
-                    children: [
-                      Icon(Icons.sports_basketball,
-                          color: Colors.white),
-                      Text(
-                        "Baloncesto",
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Card(
-                color: Colors.blue,
-                child: Padding(
-                  padding: EdgeInsets.all(12),
-                  child: Column(
-                    children: [
-                      Icon(Icons.pool, color: Colors.white),
-                      Text(
-                        "Natación",
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Card(
-                color: Colors.green,
-                child: Padding(
-                  padding: EdgeInsets.all(12),
-                  child: Column(
-                    children: [
-                      Icon(Icons.directions_bike,
-                          color: Colors.white),
-                      Text(
-                        "Ciclismo",
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          )
-        ],
-      ),
-    );
-  }
-}
-
-//////////////////////////////////////////////////////////
-// ✅ ACTIVIDAD 2
-//////////////////////////////////////////////////////////
-
-class Actividad2 extends StatelessWidget {
-  const Actividad2({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("Rutina Diaria")),
-      body: SingleChildScrollView(
-        child: Column(
-          children: const [
-            tarea("6:00", "Despertar", "Prepararse para el día",
-                Icons.alarm),
-            tarea("7:00", "Desayuno", "Comer saludable",
-                Icons.breakfast_dining),
-            tarea("9:00", "Estudio", "Repasar actividades",
-                Icons.menu_book),
-            tarea("12:00", "Almuerzo", "Tiempo de descanso",
-                Icons.lunch_dining),
-            tarea("2:00", "Ejercicio", "Entrenamiento físico",
-                Icons.fitness_center),
-            tarea("5:00", "Lectura", "Leer un libro",
-                Icons.auto_stories),
-            tarea("8:00", "Dormir", "Descanso nocturno",
-                Icons.nightlight_round),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class tarea extends StatelessWidget {
-  final String hora, titulo, detalle;
-  final IconData icono;
-
-  const tarea(this.hora, this.titulo, this.detalle, this.icono,
-      {super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: ListTile(
-        leading: Icon(icono),
-        title: Text("$hora - $titulo"),
-        subtitle: Text(detalle),
-      ),
-    );
-  }
-}
-
-//////////////////////////////////////////////////////////
-// ✅ ACTIVIDAD 3
-//////////////////////////////////////////////////////////
-
-class Actividad3 extends StatelessWidget {
-  const Actividad3({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("Reglas del gimnasio")),
-      body: Column(
-        children: [
-          const Padding(
-            padding: EdgeInsets.all(10),
-            child: Text(
-              "Normas importantes",
-              style: TextStyle(fontSize: 18),
-            ),
-          ),
-          regla(Icons.clean_hands, "Higiene",
-              "Limpiar las máquinas después de usarlas"),
-          regla(Icons.people, "Respeto",
-              "Compartir los espacios"),
-          regla(Icons.volume_off, "Silencio",
-              "Evitar ruidos excesivos"),
-          regla(Icons.timer, "Tiempo",
-              "No ocupar máquinas demasiado tiempo"),
-          regla(Icons.water_drop, "Hidratación",
-              "Tomar suficiente agua"),
-          Container(
-            padding: const EdgeInsets.all(12),
-            color: Colors.orange.shade100,
-            child: const Text("Cumple las reglas y disfruta"),
-          )
-        ],
-      ),
-    );
-  }
-}
-
-Widget regla(IconData icono, String titulo, String descripcion) {
-  return Card(
-    child: ListTile(
-      leading: Icon(icono),
-      title: Text(titulo),
-      subtitle: Text(descripcion),
-    ),
-  );
-}
-
-//////////////////////////////////////////////////////////
-// ✅ ACTIVIDAD 4
-//////////////////////////////////////////////////////////
-
-class Actividad4 extends StatelessWidget {
-  const Actividad4({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("Factura Cafetería")),
-      body: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          children: const [
+            const SizedBox(height: 16),
             Text(
-              "Cafetería Central",
-              style: TextStyle(fontSize: 22),
+              '$temperatura°C',
+              style: const TextStyle(fontSize: 60, fontWeight: FontWeight.bold),
             ),
-            Card(
-              child: ListTile(
-                title: Text("Hamburguesa"),
-                trailing: Text("\$18.000"),
-              ),
+            const SizedBox(height: 12),
+            Text(
+              'Estado: $mensaje',
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
             ),
-            Card(
-              child: ListTile(
-                title: Text("Limonada"),
-                trailing: Text("\$7.000"),
-              ),
-            ),
-            Card(
-              child: ListTile(
-                title: Text("Papas Francesas"),
-                trailing: Text("\$9.000"),
-              ),
-            ),
-            SizedBox(height: 10),
-            Text("Subtotal: \$34.000"),
-            Text("Servicio: \$3.000"),
-            Text("Total: \$37.000"),
-            Card(
-              color: Colors.teal,
-              child: Padding(
-                padding: EdgeInsets.all(12),
-                child: Text(
-                  "Pedido preparado correctamente",
-                  style: TextStyle(color: Colors.white),
+            const SizedBox(height: 28),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton.icon(
+                  onPressed: bajar,
+                  icon: const Icon(Icons.remove),
+                  label: const Text('-'),
                 ),
-              ),
-            )
+                const SizedBox(width: 16),
+                ElevatedButton.icon(
+                  onPressed: subir,
+                  icon: const Icon(Icons.add),
+                  label: const Text('+'),
+                ),
+              ],
+            ),
           ],
         ),
       ),
@@ -300,46 +337,56 @@ class Actividad4 extends StatelessWidget {
   }
 }
 
-//////////////////////////////////////////////////////////
-// ✅ ACTIVIDAD 5
-//////////////////////////////////////////////////////////
+//Ejercicio 5
+class CatalogoPeliculasScreen extends StatefulWidget {
+  const CatalogoPeliculasScreen({super.key});
 
-class Actividad5 extends StatelessWidget {
-  const Actividad5({super.key});
+  @override
+  State<CatalogoPeliculasScreen> createState() =>
+      _CatalogoPeliculasScreenState();
+}
+
+class _CatalogoPeliculasScreenState extends State<CatalogoPeliculasScreen> {
+  final List<String> peliculas = const [
+    'Avatar',
+    'Rapidos y Furiosos',
+    'Titanic',
+    'Spiderman',
+    'Avengers',
+  ];
+
+  final List<bool> favoritas = List<bool>.filled(5, false);
+
+  void toggleFavorita(int index) {
+    setState(() {
+      favoritas[index] = !favoritas[index];
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Consejos de Salud")),
-      body: SingleChildScrollView(
-        child: Column(
-          children: const [
-            Icon(Icons.favorite, size: 100, color: Colors.red),
-            Text("Cuida tu bienestar"),
-            consejo("Dormir mínimo 8 horas"),
-            consejo("Consumir frutas y verduras"),
-            consejo("Realizar actividad física"),
-            consejo("Tomar suficiente agua"),
-            consejo("Evitar el estrés"),
-            consejo("Mantener chequeos médicos"),
-          ],
-        ),
+      appBar: AppBar(
+        title: const Text('Películas favoritas'),
+        backgroundColor: Colors.black87,
+        foregroundColor: Colors.white,
       ),
-    );
-  }
-}
+      body: ListView.builder(
+        itemCount: peliculas.length,
+        itemBuilder: (context, index) {
+          final esFavorita = favoritas[index];
 
-class consejo extends StatelessWidget {
-  final String texto;
-
-  const consejo(this.texto, {super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: ListTile(
-        leading: Icon(Icons.health_and_safety),
-        title: Text(texto),
+          return ListTile(
+            title: Text(peliculas[index]),
+            trailing: IconButton(
+              onPressed: () => toggleFavorita(index),
+              icon: Icon(
+                esFavorita ? Icons.favorite : Icons.favorite_border,
+                color: esFavorita ? Colors.red : Colors.grey,
+              ),
+            ),
+          );
+        },
       ),
     );
   }
